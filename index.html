@@ -1,0 +1,140 @@
+<html>
+<head>
+<title>Registration Form</title>
+
+
+<style>
+    .error {
+        color: red;
+        font-size: 12px;
+    }
+</style>
+</head>
+
+
+<body>
+<center>
+<form onsubmit="return validateForm()">
+
+
+<h3>Registration Form</h3>
+
+
+Name:<br>
+<input type="text" id="name"><br>
+<label id="nameError" class="error"></label><br><br>
+
+
+Email:<br>
+<input type="text" id="email"><br>
+<label id="emailError" class="error"></label><br><br>
+
+
+Password:<br>
+<input type="password" id="password"><br>
+<label id="passwordError" class="error"></label><br><br>
+
+
+Confirm Password:<br>
+<input type="password" id="confirmPassword"><br>
+<label id="confirmPasswordError" class="error"></label><br><br>
+
+
+Mobile Number:<br>
+<input type="text" id="mobileNumber"><br>
+<label id="mobileError" class="error"></label><br><br>
+
+
+Gender:<br>
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female<br>
+<label id="genderError" class="error"></label><br><br>
+
+
+<input type="checkbox" id="terms">
+I accept Terms & Conditions<br>
+<label id="termsError" class="error"></label><br><br>
+
+
+<input type="submit" value="Register">
+<center/>
+</form>
+
+
+<script>
+function validateForm()
+{
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var confirmPassword = document.getElementById("confirmPassword").value;
+    var mobileNumber = document.getElementById("mobileNumber").value;
+    var gender = document.getElementsByName("gender");
+    var termsAccepted = document.getElementById("terms").checked;
+
+
+    var emailPattern = /^[a-z0-9]+@[a-z]+\.[a-z]{2,3}$/;
+    var mobilePattern = /^[0-9]{10}$/;
+
+
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("passwordError").innerHTML = "";
+    document.getElementById("confirmPasswordError").innerHTML = "";
+    document.getElementById("mobileError").innerHTML = "";
+    document.getElementById("genderError").innerHTML = "";
+    document.getElementById("termsError").innerHTML = "";
+
+
+    if(name == "")
+    {
+        document.getElementById("nameError").innerHTML = "Name cannot be empty";
+        return false;
+    }
+
+
+    if(!email.match(emailPattern))
+    {
+        document.getElementById("emailError").innerHTML = "Enter valid email";
+        return false;
+    }
+
+
+    if(password.length < 8)
+    {
+        document.getElementById("passwordError").innerHTML = "Password must be at least 8 characters";
+        return false;
+    }
+
+
+    if(password != confirmPassword)
+    {
+        document.getElementById("confirmPasswordError").innerHTML = "Passwords do not match";
+        return false;
+    }
+
+
+    if(!mobileNumber.match(mobilePattern))
+    {
+        document.getElementById("mobileError").innerHTML = "Enter valid 10-digit mobile number";
+        return false;
+    }
+
+
+    if(!(gender[0].checked || gender[1].checked))
+    {
+        document.getElementById("genderError").innerHTML = "Please select gender";
+        return false;
+    }
+
+
+    if(!termsAccepted)
+    {
+        document.getElementById("termsError").innerHTML = "Please accept Terms & Conditions";
+        return false;
+    }
+       return true;
+}
+</script>
+</body>
+</html>
